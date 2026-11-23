@@ -14,7 +14,7 @@
 <!-- non-blocking: where Google is unreachable (mainland China) the page renders at once in PingFang / YaHei -->
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="preload" as="image" href="../assets/img/deck/hero-fuel.webp">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -233,36 +233,33 @@
 
   <div class="leads">
     <article class="lead">
-      <div class="ph"><img src="../assets/team/zhang-ruohan.webp" alt="" loading="lazy" width="560" height="700"></div>
-      <span class="role">CEO</span>
+      <div class="lead__top"><span class="role">CEO</span><span class="area">Oxford · Cambridge</span></div>
       <h3><span lang="zh-CN">张若晗</span><span lang="en">Dr Ruohan Zhang</span></h3>
       <p lang="zh-CN">牛津大学物理学本硕，剑桥大学化学工程博士。负责公司战略、SAF 产品定义与产业化。</p>
       <p lang="en">Physics at Oxford, PhD in chemical engineering at Cambridge. Leads strategy, SAF product definition and industrialisation.</p>
     </article>
     <article class="lead">
-      <div class="ph"><img src="../assets/team/ren-qiangqiang.webp" alt="" loading="lazy" width="560" height="700"></div>
-      <span class="role"><span lang="zh-CN">CTO，固废到合成气</span><span lang="en">CTO, waste to syngas</span></span>
+      <div class="lead__top"><span class="role">CTO</span><span class="area"><span lang="zh-CN">固废 → 合成气</span><span lang="en">Waste → syngas</span></span></div>
       <h3><span lang="zh-CN">任强强</span><span lang="en">Qiangqiang Ren</span></h3>
       <p lang="zh-CN">华中科技大学博士。论文 57 篇，专利 60 余项。</p>
       <p lang="en">PhD, Huazhong University of Science and Technology. 57 papers, 60+ patents.</p>
     </article>
     <article class="lead">
-      <div class="ph"><img src="../assets/team/liang-hanpu.webp" alt="" loading="lazy" width="560" height="700"></div>
-      <span class="role"><span lang="zh-CN">CTO，合成气到 SAF</span><span lang="en">CTO, syngas to SAF</span></span>
+      <div class="lead__top"><span class="role">CTO</span><span class="area"><span lang="zh-CN">合成气 → SAF</span><span lang="en">Syngas → SAF</span></span></div>
       <h3><span lang="zh-CN">梁汉璞</span><span lang="en">Prof. Hanpu Liang</span></h3>
       <p lang="zh-CN">研究员、博士生导师，曾任跨国能源技术企业高级科学家。论文 60 余篇。</p>
       <p lang="en">Professor and doctoral supervisor; former senior scientist at a multinational energy-technology company. 60+ papers.</p>
     </article>
   </div>
 
-  <div class="crew" tabindex="0" aria-label="研发与商业化团队 / R&amp;D and commercial team">
-    <article class="mate"><div class="ph"><img src="../assets/team/yu-jisheng.webp" alt="" loading="lazy" width="560" height="700"></div><h4><span lang="zh-CN">俞际声</span><span lang="en">Jisheng Yu</span></h4><p><span lang="zh-CN">废塑料转化与工艺开发</span><span lang="en">Plastic conversion and process</span></p></article>
-    <article class="mate"><div class="ph"><img src="../assets/team/wang-yujia.webp" alt="" loading="lazy" width="560" height="700"></div><h4><span lang="zh-CN">王宇佳</span><span lang="en">Yujia Wang</span></h4><p><span lang="zh-CN">燃烧工程与反应器</span><span lang="en">Combustion and reactors</span></p></article>
-    <article class="mate"><div class="ph"><img src="../assets/team/wang-shushan.webp" alt="" loading="lazy" width="560" height="700"></div><h4><span lang="zh-CN">王书善</span><span lang="en">Shushan Wang</span></h4><p><span lang="zh-CN">系统与工程</span><span lang="en">Systems and engineering</span></p></article>
-    <article class="mate"><div class="ph"><img src="../assets/team/li-yukun.webp" alt="" loading="lazy" width="560" height="700"></div><h4><span lang="zh-CN">李玉昆</span><span lang="en">Yukun Li</span></h4><p><span lang="zh-CN">催化重整与合成气</span><span lang="en">Catalytic reforming and syngas</span></p></article>
-    <article class="mate"><div class="ph"><img src="../assets/team/yin-yijing.webp" alt="" loading="lazy" width="560" height="700"></div><h4><span lang="zh-CN">尹迤婧</span><span lang="en">Yijing Yin</span></h4><p><span lang="zh-CN">商业化</span><span lang="en">Commercialisation</span></p></article>
-    <article class="mate"><div class="ph"><img src="../assets/team/liu-jiachen.webp" alt="" loading="lazy" width="560" height="700"></div><h4><span lang="zh-CN">刘家琛</span><span lang="en">Jiachen Liu</span></h4><p><span lang="zh-CN">运营与产业合作</span><span lang="en">Operations and partnerships</span></p></article>
-    <article class="mate"><div class="ph"><img src="../assets/team/ma-li.webp" alt="" loading="lazy" width="560" height="700"></div><h4><span lang="zh-CN">马莉</span><span lang="en">Li Ma</span></h4><p><span lang="zh-CN">市场与国际合作</span><span lang="en">Marketing and international</span></p></article>
+  <div class="crew" aria-label="研发与商业化团队 / R&amp;D and commercial team">
+    <article class="mate"><h4><span lang="zh-CN">俞际声</span><span lang="en">Jisheng Yu</span></h4><p><span lang="zh-CN">废塑料转化与工艺开发</span><span lang="en">Plastic conversion and process</span></p></article>
+    <article class="mate"><h4><span lang="zh-CN">王宇佳</span><span lang="en">Yujia Wang</span></h4><p><span lang="zh-CN">燃烧工程与反应器</span><span lang="en">Combustion and reactors</span></p></article>
+    <article class="mate"><h4><span lang="zh-CN">王书善</span><span lang="en">Shushan Wang</span></h4><p><span lang="zh-CN">系统与工程</span><span lang="en">Systems and engineering</span></p></article>
+    <article class="mate"><h4><span lang="zh-CN">李玉昆</span><span lang="en">Yukun Li</span></h4><p><span lang="zh-CN">催化重整与合成气</span><span lang="en">Catalytic reforming and syngas</span></p></article>
+    <article class="mate"><h4><span lang="zh-CN">尹迤婧</span><span lang="en">Yijing Yin</span></h4><p><span lang="zh-CN">商业化</span><span lang="en">Commercialisation</span></p></article>
+    <article class="mate"><h4><span lang="zh-CN">刘家琛</span><span lang="en">Jiachen Liu</span></h4><p><span lang="zh-CN">运营与产业合作</span><span lang="en">Operations and partnerships</span></p></article>
+    <article class="mate"><h4><span lang="zh-CN">马莉</span><span lang="en">Li Ma</span></h4><p><span lang="zh-CN">市场与国际合作</span><span lang="en">Marketing and international</span></p></article>
   </div>
 </section>
 
