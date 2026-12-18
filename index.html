@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="https://cdn.jsdelivr.net/npm/misans@4.1.0/lib/Normal/MiSans-Semibold.min.css" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="https://cdn.jsdelivr.net/npm/misans@4.1.0/lib/Normal/MiSans-Bold.min.css" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="css/site.css?v=15">
+<link rel="stylesheet" href="css/site.css?v=16">
 </head>
 <body>
 
@@ -660,8 +660,20 @@
   <div class="foot__mark" aria-hidden="true">INNOHELIX</div>
 </footer>
 
+<dialog class="mail-card" data-mail-card aria-labelledby="mail-card-title">
+  <button class="mail-card__x" type="button" data-mail-close aria-label="关闭 / Close">×</button>
+  <p class="mail-card__label"><span lang="zh-CN">预约技术交流</span><span lang="en">Book a technical call</span></p>
+  <h2 class="mail-card__title" id="mail-card-title"><span lang="zh-CN">把你的气源、项目或合作想法发到这个邮箱。</span><span lang="en">Tell us about your gas, your project or your partnership idea.</span></h2>
+  <p class="mail-card__addr"><a data-mail-text>info@innohelix.ai</a></p>
+  <div class="mail-card__actions">
+    <button class="btn btn--solid" type="button" data-mail-copy><span lang="zh-CN">复制邮箱</span><span lang="en">Copy email</span></button>
+    <a class="btn btn--line" href="mailto:info@innohelix.ai" data-mail-open><span lang="zh-CN">用邮件程序发送</span><span lang="en">Open in mail app</span></a>
+  </div>
+  <p class="mail-card__status" data-mail-status aria-live="polite"><span lang="zh-CN" data-ok hidden>已复制到剪贴板</span><span lang="en" data-ok hidden>Copied to clipboard</span><span lang="zh-CN" data-fail hidden>复制失败，请手动选中邮箱复制</span><span lang="en" data-fail hidden>Couldn't copy: select the address above instead</span></p>
+</dialog>
+
 <script src="vendor/three.classic.js"></script>
-<script src="js/site.js?v=15"></script>
+<script src="js/site.js?v=16"></script>
 <script src="js/world.js?v=12"></script>
 <script src="js/plant.js?v=13"></script>
 <script src="js/product3d.js?v=14"></script>

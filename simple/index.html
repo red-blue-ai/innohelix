@@ -14,7 +14,7 @@
 <!-- non-blocking: where Google is unreachable (mainland China) the page renders at once in PingFang / YaHei -->
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="preload" as="image" href="../assets/img/deck/hero-fuel.webp">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -336,6 +336,18 @@
   <div class="foot__mark" aria-hidden="true">INNOHELIX</div>
 </footer>
 
-<script src="simple.js?v=2"></script>
+<dialog class="mail-card" data-mail-card aria-labelledby="mail-card-title">
+  <button class="mail-card__x" type="button" data-mail-close aria-label="关闭 / Close">×</button>
+  <p class="mail-card__label"><span lang="zh-CN">预约技术交流</span><span lang="en">Book a technical call</span></p>
+  <p class="mail-card__title" id="mail-card-title"><span lang="zh-CN">把你的气源、项目或合作想法发到这个邮箱。</span><span lang="en">Tell us about your gas, your project or your partnership idea.</span></p>
+  <p class="mail-card__addr"><span data-mail-text>info@innohelix.ai</span></p>
+  <div class="mail-card__actions">
+    <button class="btn btn--lime" type="button" data-mail-copy><span lang="zh-CN">复制邮箱</span><span lang="en">Copy email</span></button>
+    <a class="btn btn--line" href="mailto:info@innohelix.ai" data-mail-open><span lang="zh-CN">用邮件程序发送</span><span lang="en">Open in mail app</span></a>
+  </div>
+  <p class="mail-card__status" data-mail-status aria-live="polite"><span lang="zh-CN" data-ok hidden>已复制到剪贴板</span><span lang="en" data-ok hidden>Copied to clipboard</span><span lang="zh-CN" data-fail hidden>复制失败，请手动选中邮箱复制</span><span lang="en" data-fail hidden>Couldn't copy: select the address above instead</span></p>
+</dialog>
+
+<script src="simple.js?v=3"></script>
 </body>
 </html>

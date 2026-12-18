@@ -33,6 +33,39 @@
     document.querySelectorAll("[data-mail]").forEach((a) => (a.href = "mailto:" + CONTACT_EMAIL));
     document.querySelectorAll("[data-mail-text]").forEach((a) => { a.textContent = CONTACT_EMAIL; a.href = "mailto:" + CONTACT_EMAIL; });
     document.querySelectorAll("[data-mail-line]").forEach((p) => (p.hidden = false));
+    mailCard(CONTACT_EMAIL);
+  }
+
+  /* "Book a technical call" opens a card with the address, a copy button and a mail-app link,
+     so the click always shows something even where no mail app is set up */
+  function mailCard(email) {
+    const card = document.querySelector("[data-mail-card]");
+    if (!card || typeof card.showModal !== "function") return; // no <dialog>: the buttons stay plain mailto links
+    const status = card.querySelector("[data-mail-status]");
+    const flag = (kind) => status.querySelectorAll("[data-ok], [data-fail]").forEach((s) => (s.hidden = !s.hasAttribute(kind)));
+    document.querySelectorAll("[data-mail]").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      flag("none");
+      const subject = root.dataset.lang === "en" ? "Technical call request" : "预约技术交流";
+      card.querySelector("[data-mail-open]").href = "mailto:" + email + "?subject=" + encodeURIComponent(subject);
+      card.showModal();
+    }));
+    card.querySelector("[data-mail-close]").addEventListener("click", () => card.close());
+    card.addEventListener("click", (e) => { // click on the backdrop, not on the card's own padding
+      if (e.target !== card) return;
+      const r = card.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) card.close();
+    });
+    card.querySelector("[data-mail-copy]").addEventListener("click", () => {
+      const fallback = () => {
+        const r = document.createRange(); r.selectNodeContents(card.querySelector(".mail-card__addr"));
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        let ok = false; try { ok = document.execCommand("copy"); } catch (err) { /* unsupported */ }
+        flag(ok ? "data-ok" : "data-fail");
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(email).then(() => flag("data-ok"), fallback);
+      else fallback();
+    });
   }
 
   /* ---------- reveals + counters (per page, re-armed on every visit) ---------- */

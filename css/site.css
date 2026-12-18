@@ -523,6 +523,27 @@ html[data-lang="en"] .gap__why span[lang="en"]:nth-child(4) { padding-left: 0; b
 .contact-line { margin-top: 50px; font-size: 15px; color: var(--mute); }
 .todo { color: var(--ink); border-bottom: 1px dashed var(--line-2); }
 
+/* contact card: opened by the "Book a technical call" button */
+.mail-card { margin: auto; width: min(520px, calc(100vw - 32px)); padding: 44px 40px 32px; border: 1px solid var(--line-2); border-radius: 20px;
+  background: var(--black-2); color: var(--ink); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); text-align: left; }
+.mail-card::backdrop { background: rgba(5, 12, 11, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.mail-card[open] { animation: mail-in .5s var(--e-out); }
+.mail-card[open]::backdrop { animation: mail-fade .4s var(--e); }
+@keyframes mail-in { from { opacity: 0; translate: 0 16px; } }
+@keyframes mail-fade { from { opacity: 0; } }
+.mail-card__x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; font-size: 24px; line-height: 1; color: var(--mute); transition: background .3s var(--e), color .3s var(--e); }
+.mail-card__x:hover { background: var(--line); color: var(--ink); }
+.mail-card__label { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-hi); }
+.mail-card__title { margin-top: 12px; font-size: 22px; font-weight: 500; line-height: 1.4; letter-spacing: -.01em; }
+.mail-card__addr { margin-top: 26px; padding: 16px 18px; border-radius: 12px; background: var(--black-3); font: 500 20px/1.3 var(--f-head); }
+.mail-card__addr a { color: var(--ink); user-select: all; overflow-wrap: anywhere; }
+.mail-card__actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; }
+.mail-card__actions .btn { height: 48px; }
+.mail-card__status { min-height: 1.6em; margin-top: 14px; font-size: 14px; color: var(--teal-hi); }
+.mail-card__status [data-fail] { color: var(--warn); }
+@media (max-width: 520px) { .mail-card { padding: 40px 22px 24px; } .mail-card__actions .btn { flex: 1 1 100%; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .mail-card[open], .mail-card[open]::backdrop { animation: none; } }
+
 .foot { position: relative; z-index: 2; overflow: hidden; background: var(--forest); color: #fff; }
 .foot__in { padding-top: 64px; }
 .foot__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; }
