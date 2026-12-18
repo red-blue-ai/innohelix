@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="https://cdn.jsdelivr.net/npm/misans@4.1.0/lib/Normal/MiSans-Semibold.min.css" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="https://cdn.jsdelivr.net/npm/misans@4.1.0/lib/Normal/MiSans-Bold.min.css" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="css/site.css?v=17">
+<link rel="stylesheet" href="css/site.css?v=19">
 </head>
 <body>
 
@@ -636,6 +636,61 @@
       <p class="contact-line" data-reveal="fade" data-mail-line hidden><span lang="zh-CN">邮箱　</span><span lang="en">Email　</span><a data-mail-text></a></p>
     </div>
   </section>
+  <section class="sec paper enq" data-stage="none" data-paper>
+    <div class="wrap">
+      <div class="label rule" data-reveal="fade"><span lang="zh-CN">项目咨询</span><span lang="en">Project enquiry</span></div>
+      <div class="enq__grid">
+        <div class="enq__intro">
+          <h2 class="d-l" data-reveal-lines>
+            <span lang="zh-CN"><span class="ln"><span>说说你的项目，</span></span><span class="ln" style="--i:1"><span class="dim">我们来给出下一步。</span></span></span>
+            <span lang="en"><span class="ln"><span>Tell us about your project.</span></span><span class="ln" style="--i:1"><span class="dim">We'll suggest the next step.</span></span></span>
+          </h2>
+          <p class="lead" data-reveal="up" lang="zh-CN">告诉我们你的气源、处理规模和目标产品，我们会就技术方案、气体评估和合作方式回复你。</p>
+          <p class="lead" data-reveal="up" lang="en">Share your gas source, scale and target product. We'll reply on the technical route, a gas assessment and how we could work together.</p>
+          <p class="enq__mail" data-reveal="fade"><span lang="zh-CN">邮箱　</span><span lang="en">Email　</span><a data-mail-text>info@innohelix.ai</a></p>
+          <a class="enq__jump" href="#book" data-jump data-reveal="fade"><span lang="zh-CN">想直接聊？预约技术交流</span><span lang="en">Prefer to talk? Book a technical call</span> ↓</a>
+        </div>
+        <form class="enq__form" data-enquiry novalidate data-reveal="up">
+          <label class="fld"><span class="fld__k"><span lang="zh-CN">邮箱</span><span lang="en">Email</span> <i>*</i></span>
+            <input type="email" name="email" autocomplete="email" required></label>
+          <label class="fld"><span class="fld__k"><span lang="zh-CN">姓名 / 公司</span><span lang="en">Name / company</span></span>
+            <input type="text" name="name" autocomplete="organization"></label>
+          <label class="fld"><span class="fld__k"><span lang="zh-CN">合作方向</span><span lang="en">Area</span></span>
+            <select name="area">
+              <option value="gas-assessment" data-zh="气体评估" data-en="Gas assessment">气体评估</option>
+              <option value="joint-development" data-zh="联合开发" data-en="Joint development">联合开发</option>
+              <option value="industrial-partnership" data-zh="产业合作" data-en="Industrial partnership">产业合作</option>
+              <option value="other" data-zh="其他" data-en="Other">其他</option>
+            </select></label>
+          <label class="fld"><span class="fld__k"><span lang="zh-CN">需求说明</span><span lang="en">Your requirements</span> <i>*</i></span>
+            <textarea name="message" rows="5" required data-ph-zh="气源类型、处理规模、目标产品、时间计划，以及是否需要气体评估" data-ph-en="Gas type, scale, target product, timeline, and whether you need a gas assessment"></textarea></label>
+          <label class="fld fld--trap" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          <div class="enq__foot">
+            <button class="btn btn--solid" type="submit"><span lang="zh-CN">提交需求</span><span lang="en">Send request</span><span class="arr">→</span></button>
+            <p class="enq__status" data-enq-status aria-live="polite"></p>
+          </div>
+          <div class="enq__done" data-enq-done hidden tabindex="-1">
+            <p class="d-m"><span lang="zh-CN">已收到你的需求。</span><span lang="en">Your request has been received.</span></p>
+            <p class="body"><span lang="zh-CN">团队会看过你的需求后，回复到你留下的邮箱。</span><span lang="en">Our team will review it and reply to the email address you gave.</span></p>
+          </div>
+        </form>
+      </div>
+
+      <div class="book" id="book">
+        <div class="label rule" data-reveal="fade"><span lang="zh-CN">预约技术交流</span><span lang="en">Book a technical call</span></div>
+        <h2 class="d-l" data-reveal-lines>
+          <span lang="zh-CN"><span class="ln"><span>和团队直接聊一聊。</span></span></span>
+          <span lang="en"><span class="ln"><span>Talk it through with our team.</span></span></span>
+        </h2>
+        <p class="lead" data-reveal="up" lang="zh-CN">发邮件告诉我们你方便的时间、公司信息和想讨论的问题。每个预约都会由团队人工确认。</p>
+        <p class="lead" data-reveal="up" lang="en">Email us your preferred time, your company details and your questions. Every request is confirmed by our team.</p>
+        <div class="book__cta" data-reveal="up">
+          <a class="btn btn--solid" href="mailto:info@innohelix.ai" data-mail data-mail-kind="book"><span lang="zh-CN">通过邮件预约</span><span lang="en">Book by email</span><span class="arr">→</span></a>
+          <a class="book__addr" data-mail-text>info@innohelix.ai</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 
 </main>
@@ -673,7 +728,7 @@
 </dialog>
 
 <script src="vendor/three.classic.js"></script>
-<script src="js/site.js?v=16"></script>
+<script src="js/site.js?v=18"></script>
 <script src="js/world.js?v=12"></script>
 <script src="js/plant.js?v=13"></script>
 <script src="js/product3d.js?v=14"></script>

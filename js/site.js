@@ -6,6 +6,11 @@
 
   /* ---------- config ---------- */
   const CONTACT_EMAIL = "info@innohelix.ai"; // fills the contact button and line
+  /* Project-enquiry form backend. Leave empty and "Send request" opens the visitor's mail app with
+     the form filled in. Set it to your endpoint and the form POSTs JSON there instead:
+     { type: "enquiry", email, name, area, message, lang, page, website }
+     (website is a hidden trap field: drop any submission where it is not empty). Any 2xx = received. */
+  const FORM_ENDPOINT = "";
 
   const qs = new URLSearchParams(location.search);
   const STILL = qs.has("still");           // deterministic screenshots only — never inferred from OS settings
@@ -28,12 +33,16 @@
     applyLang(b.dataset.set);
   }));
 
+  const isEn = () => root.dataset.lang === "en";
+  const mailto = (email, subject, text) => "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
+
   /* ---------- contact: no placeholder is ever shown; the email line appears once an address is set ---------- */
   if (CONTACT_EMAIL) {
     document.querySelectorAll("[data-mail]").forEach((a) => (a.href = "mailto:" + CONTACT_EMAIL));
     document.querySelectorAll("[data-mail-text]").forEach((a) => { a.textContent = CONTACT_EMAIL; a.href = "mailto:" + CONTACT_EMAIL; });
     document.querySelectorAll("[data-mail-line]").forEach((p) => (p.hidden = false));
     mailCard(CONTACT_EMAIL);
+    enquiryForm(CONTACT_EMAIL);
   }
 
   /* "Book a technical call" opens a card with the address, a copy button and a mail-app link,
@@ -46,8 +55,9 @@
     document.querySelectorAll("[data-mail]").forEach((a) => a.addEventListener("click", (e) => {
       e.preventDefault();
       flag("none");
-      const subject = root.dataset.lang === "en" ? "Technical call request" : "预约技术交流";
-      card.querySelector("[data-mail-open]").href = "mailto:" + email + "?subject=" + encodeURIComponent(subject);
+      card.querySelector("[data-mail-open]").href = isEn()
+        ? mailto(email, "Technical call request", "Preferred date and time (with time zone): \r\nCompany: \r\nQuestions to discuss: \r\n")
+        : mailto(email, "预约技术交流", "期望的日期和时间：\r\n公司：\r\n想讨论的问题：\r\n");
       card.showModal();
     }));
     card.querySelector("[data-mail-close]").addEventListener("click", () => card.close());
@@ -65,6 +75,70 @@
       };
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(email).then(() => flag("data-ok"), fallback);
       else fallback();
+    });
+  }
+
+  /* in-page jumps (e.g. "Prefer to talk? ↓"): scroll there without touching the hash, which the router owns */
+  document.querySelectorAll("a[data-jump]").forEach((a) => a.addEventListener("click", (e) => {
+    const t = document.getElementById(a.getAttribute("href").slice(1));
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }));
+
+  /* project enquiry form on the contact page: POSTs to FORM_ENDPOINT, or opens a filled-in email */
+  function enquiryForm(email) {
+    const form = document.querySelector("[data-enquiry]");
+    if (!form) return;
+    const el = (n) => form.elements.namedItem(n);
+    const status = form.querySelector("[data-enq-status]");
+    const btn = form.querySelector("[type=submit]");
+    const say = (zh, en, err) => { status.textContent = isEn() ? en : zh; status.classList.toggle("is-err", !!err); };
+    const syncLang = () => { // placeholder and option labels follow the language switch
+      const k = isEn() ? "en" : "zh";
+      el("message").placeholder = el("message").dataset[isEn() ? "phEn" : "phZh"];
+      [...el("area").options].forEach((o) => (o.textContent = o.dataset[k]));
+    };
+    syncLang();
+    new MutationObserver(syncLang).observe(root, { attributes: true, attributeFilter: ["data-lang"] });
+    form.addEventListener("input", (e) => e.target.removeAttribute("aria-invalid"));
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const mailOk = el("email").checkValidity() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el("email").value.trim());
+      const msgOk = el("message").value.trim() !== "";
+      el("email").setAttribute("aria-invalid", String(!mailOk));
+      el("message").setAttribute("aria-invalid", String(!msgOk));
+      if (!mailOk) { el("email").focus(); return say("请填写有效的邮箱地址。", "Please enter a valid email address.", true); }
+      if (!msgOk) { el("message").focus(); return say("请填写需求说明。", "Please describe your requirements.", true); }
+
+      const opt = el("area").selectedOptions[0];
+      const data = { type: "enquiry", email: el("email").value.trim(), name: el("name").value.trim(), area: opt.value,
+        message: el("message").value.trim(), lang: isEn() ? "en" : "zh", page: location.href, website: el("website").value };
+
+      if (!FORM_ENDPOINT) {
+        const text = isEn()
+          ? `Email: ${data.email}\r\nName / company: ${data.name}\r\nArea: ${opt.dataset.en}\r\n\r\n${data.message}\r\n`
+          : `邮箱：${data.email}\r\n姓名 / 公司：${data.name}\r\n合作方向：${opt.dataset.zh}\r\n\r\n${data.message}\r\n`;
+        location.href = mailto(email, isEn() ? "Project enquiry: " + opt.dataset.en : "项目咨询：" + opt.dataset.zh, text);
+        return say(`已为你打开邮件程序，确认内容后点发送即可。没有弹出的话，请直接发邮件到 ${email}。`,
+          `Your mail app should open with the request filled in. If it doesn't, email us at ${email}.`);
+      }
+
+      btn.disabled = true;
+      say("正在提交…", "Sending…");
+      try {
+        const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        form.reset(); syncLang();
+        form.classList.add("is-done");
+        const done = form.querySelector("[data-enq-done]");
+        done.hidden = false; done.focus();
+      } catch (err) {
+        say(`提交没有成功，请稍后再试，或直接发邮件到 ${email}。`, `That didn't go through. Please try again, or email us at ${email}.`, true);
+      } finally {
+        btn.disabled = false;
+      }
     });
   }
 
