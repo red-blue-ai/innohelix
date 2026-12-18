@@ -3,7 +3,7 @@
 (function () {
   "use strict";
 
-  const CONTACT_EMAIL = ""; // e.g. "hello@your-domain.com" — fills the contact button and line once set
+  const CONTACT_EMAIL = "info@innohelix.ai"; // fills the contact button and line
 
   const root = document.documentElement;
   const qs = new URLSearchParams(location.search);
