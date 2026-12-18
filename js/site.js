@@ -5,7 +5,7 @@
   "use strict";
 
   /* ---------- config ---------- */
-  const CONTACT_EMAIL = ""; // e.g. "hello@your-domain.com" — fills the contact button and line once set
+  const CONTACT_EMAIL = "info@innohelix.ai"; // fills the contact button and line
 
   const qs = new URLSearchParams(location.search);
   const STILL = qs.has("still");           // deterministic screenshots only — never inferred from OS settings
