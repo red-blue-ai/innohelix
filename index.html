@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="https://cdn.jsdelivr.net/npm/misans@4.1.0/lib/Normal/MiSans-Semibold.min.css" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="https://cdn.jsdelivr.net/npm/misans@4.1.0/lib/Normal/MiSans-Bold.min.css" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="css/site.css?v=19">
+<link rel="stylesheet" href="css/site.css?v=20">
 </head>
 <body>
 
@@ -48,6 +48,7 @@
       <a href="#technology" data-route="technology"><span lang="zh-CN">技术</span><span lang="en">Technology</span></a>
       <a href="#record" data-route="record"><span lang="zh-CN">成果</span><span lang="en">Track record</span></a>
       <a href="#team" data-route="team"><span lang="zh-CN">团队</span><span lang="en">Team</span></a>
+      <a href="#platform" data-route="platform"><span lang="zh-CN">AI 平台</span><span lang="en">AI Platform</span></a>
     </nav>
     <div class="top__right">
       <div class="lang" role="group" aria-label="Language"><button type="button" data-set="zh">中</button><span>/</span><button type="button" data-set="en">EN</button></div>
@@ -63,6 +64,7 @@
     <a href="#technology"><span lang="zh-CN">技术</span><span lang="en">Technology</span></a>
     <a href="#record"><span lang="zh-CN">成果</span><span lang="en">Track record</span></a>
     <a href="#team"><span lang="zh-CN">团队</span><span lang="en">Team</span></a>
+    <a href="#platform"><span lang="zh-CN">AI 平台</span><span lang="en">AI Platform</span></a>
     <a href="#contact"><span lang="zh-CN">联系我们</span><span lang="en">Contact</span></a>
   </nav>
 </div>
@@ -613,6 +615,49 @@
       </div>
     </div>
   </section>
+  <a class="next next--paper" href="#platform" data-stage="none" data-paper><span class="next__k"><span lang="zh-CN">下一页</span><span lang="en">Next</span></span><span class="next__t"><span lang="zh-CN">AI 平台</span><span lang="en">AI Platform</span><span class="arr">→</span></span></a>
+</div>
+
+<!-- ================================================================== PLATFORM -->
+<div class="view" data-view="platform" data-title-zh="AI 平台 · 新碳纪元 InnoHelix" data-title-en="AI Platform · InnoHelix" hidden>
+
+  <section class="sec page-head plat-head" data-stage="bridge" data-dim=".2">
+    <div class="wrap">
+      <div class="label" data-reveal="fade"><span lang="zh-CN">AI for Science 平台</span><span lang="en">AI for Science platform</span></div>
+      <div class="split2">
+        <h1 class="d-xl" data-reveal-lines>
+          <span lang="zh-CN"><span class="ln"><span>筛选催化剂，</span></span><span class="ln" style="--i:1"><span class="dim">从已有的证据开始。</span></span></span>
+          <span lang="en"><span class="ln"><span>Screen catalysts.</span></span><span class="ln" style="--i:1"><span class="dim">Start from the evidence.</span></span></span>
+        </h1>
+        <p class="lead" data-reveal="up" lang="zh-CN">Carbalyx 碳钥汇集 1,149 条废塑料转化记录。选择原料和目标产物，比较催化剂、反应条件与结果，再估算新工况的裂解油收率。</p>
+        <p class="lead" data-reveal="up" lang="en">Carbalyx brings together 1,149 waste-plastic conversion records. Pick a feedstock and a target product, compare catalysts, conditions and results, then estimate the pyrolysis-oil yield of a new run.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec paper plat" data-stage="none" data-paper id="screen" data-screen>
+    <div class="wrap">
+      <h2 class="d-l"><span lang="zh-CN">反应筛选</span><span lang="en">Reaction screening</span></h2>
+      <div data-screen-body aria-busy="true"><p class="body plat-wait"><span lang="zh-CN">正在载入数据…</span><span lang="en">Loading data…</span></p></div>
+    </div>
+  </section>
+
+  <section class="sec paper plat plat--white" data-stage="none" data-paper id="oil-yield">
+    <div class="wrap">
+      <h2 class="d-l"><span lang="zh-CN">裂解油收率预测</span><span lang="en">Pyrolysis-oil yield estimate</span></h2>
+      <p class="lead plat-sub" lang="zh-CN">设定原料配比和反应条件，先看附近有没有公开实验支持，再获取估计值。</p>
+      <p class="lead plat-sub" lang="en">Set the feed mix and conditions. See whether published runs support them, then get the estimate.</p>
+      <div data-oil-body></div>
+    </div>
+  </section>
+
+  <section class="sec paper plat plat-src" data-stage="none" data-paper>
+    <div class="wrap">
+      <h2 class="d-l"><span lang="zh-CN">数据来源</span><span lang="en">Where the data comes from</span></h2>
+      <div data-source-body></div>
+    </div>
+  </section>
+
   <a class="next next--paper" href="#contact" data-stage="none" data-paper><span class="next__k"><span lang="zh-CN">下一页</span><span lang="en">Next</span></span><span class="next__t"><span lang="zh-CN">与我们合作</span><span lang="en">Work with us</span><span class="arr">→</span></span></a>
 </div>
 
@@ -660,6 +705,7 @@
               <option value="gas-assessment" data-zh="气体评估" data-en="Gas assessment">气体评估</option>
               <option value="joint-development" data-zh="联合开发" data-en="Joint development">联合开发</option>
               <option value="industrial-partnership" data-zh="产业合作" data-en="Industrial partnership">产业合作</option>
+              <option value="platform-data" data-zh="平台数据与预测" data-en="Platform data and estimates">平台数据与预测</option>
               <option value="other" data-zh="其他" data-en="Other">其他</option>
             </select></label>
           <label class="fld"><span class="fld__k"><span lang="zh-CN">需求说明</span><span lang="en">Your requirements</span> <i>*</i></span>
@@ -707,6 +753,7 @@
         <a href="#technology"><span lang="zh-CN">技术</span><span lang="en">Technology</span></a>
         <a href="#record"><span lang="zh-CN">成果</span><span lang="en">Track record</span></a>
         <a href="#team"><span lang="zh-CN">团队</span><span lang="en">Team</span></a>
+        <a href="#platform"><span lang="zh-CN">AI 平台</span><span lang="en">AI Platform</span></a>
         <a href="#contact"><span lang="zh-CN">联系我们</span><span lang="en">Contact</span></a>
       </nav>
     </div>
@@ -728,9 +775,10 @@
 </dialog>
 
 <script src="vendor/three.classic.js"></script>
-<script src="js/site.js?v=18"></script>
+<script src="js/site.js?v=19"></script>
 <script src="js/world.js?v=12"></script>
 <script src="js/plant.js?v=13"></script>
 <script src="js/product3d.js?v=14"></script>
+<script src="js/platform.js?v=1"></script>
 </body>
 </html>

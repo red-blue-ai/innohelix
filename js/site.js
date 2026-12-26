@@ -17,6 +17,7 @@
   const root = document.documentElement;
   const body = document.body;
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  let landOn = null;                       // element the next page change should scroll to
 
   /* ---------- language ---------- */
   let saved = null;
@@ -102,6 +103,24 @@
     syncLang();
     new MutationObserver(syncLang).observe(root, { attributes: true, attributeFilter: ["data-lang"] });
     form.addEventListener("input", (e) => e.target.removeAttribute("aria-invalid"));
+
+    /* other pages can open this form with the request already described:
+       dispatchEvent(new CustomEvent("site:enquire", { detail: { area, message } })) */
+    let filled = "";
+    addEventListener("site:enquire", (e) => {
+      const msg = el("message"), typed = msg.value.trim();
+      // keep anything the visitor wrote themselves; only replace text this handler put there
+      msg.value = !typed || typed === filled ? e.detail.message : typed.includes(e.detail.message.trim()) ? typed : typed + "\n\n" + e.detail.message;
+      filled = !typed || typed === filled ? msg.value.trim() : filled;
+      msg.removeAttribute("aria-invalid");
+      el("area").value = e.detail.area;
+      form.classList.remove("is-done");
+      form.querySelector("[data-enq-done]").hidden = true;
+      status.textContent = "";
+      landOn = form;
+      try { history.pushState(null, "", "#contact"); } catch (err) { /* history blocked */ }
+      show("contact");
+    });
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -198,6 +217,12 @@
       next.classList.remove("is-in"); void next.offsetWidth;
       if (!instant && !STILL) next.classList.add("is-in");
       scrollTo(0, 0);
+      if (landOn) { // arrive at a given element instead of the top of the page
+        scrollTo(0, Math.max(0, landOn.getBoundingClientRect().top + scrollY - 100));
+        const first = landOn.querySelector("input");
+        if (first) first.focus({ preventScroll: true });
+        landOn = null;
+      }
       current = name;
       setTitle();
       document.querySelectorAll("[data-route]").forEach((a) => a.classList.toggle("active", a.dataset.route === name));
